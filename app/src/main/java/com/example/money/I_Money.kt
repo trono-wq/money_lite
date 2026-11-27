@@ -39,6 +39,7 @@ class Money : AppCompatActivity() {
     private lateinit var allowanceInput: EditText
     private lateinit var spentInput: EditText
     private lateinit var saveButton: Button
+    private lateinit var updateButton: Button
     private lateinit var clearAllButton: Button
 
     private lateinit var enterBar: LinearLayout
@@ -48,6 +49,11 @@ class Money : AppCompatActivity() {
     private lateinit var debtInputAnchor: View
     private lateinit var creditLabelAnchor: View
     private lateinit var creditInputAnchor: View
+    private lateinit var debtButton: Button
+    private lateinit var creditButton: Button
+    private lateinit var debtNavButton: TextView
+    private lateinit var creditNavButton: TextView
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -85,7 +91,16 @@ class Money : AppCompatActivity() {
         allowanceInput = findViewById(R.id.m_i_allowance)
         spentInput = findViewById(R.id.m_i_spent)
         saveButton = findViewById(R.id.save)
+        updateButton = findViewById(R.id.b_update)
         clearAllButton = findViewById(R.id.b_clear_all)
+
+        debtButton = findViewById(R.id.m_b_debt)
+        creditButton = findViewById(R.id.m_b_credit)
+        debtNavButton = findViewById(R.id.b_ab_debt)
+        creditNavButton = findViewById(R.id.b_ab_credit)
+
+        saveButton.visibility = View.GONE
+        updateButton.visibility = View.GONE
         clearAllButton.visibility = View.GONE
 
         clearAllButton.setOnClickListener {
@@ -274,6 +289,34 @@ class Money : AppCompatActivity() {
         allowanceInput.addTextChangedListener(watcher)
         spentInput.addTextChangedListener(watcher)
 
+        dateInput.setOnClickListener {
+            val calendar = Calendar.getInstance()
+
+            val dialog = DatePickerDialog(
+                this,
+                { _, year, month, day ->
+                    val selected = Calendar.getInstance().apply {
+                        set(year, month, day)
+                    }
+
+                    dateInput.setText(
+                        java.text.SimpleDateFormat(
+                            "MM / dd / yyyy (EEEE)",
+                            Locale.ENGLISH
+                        ).format(selected.time)
+                    )
+
+                    updateSaveButton()
+                },
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+            )
+
+            dialog.datePicker.maxDate = Calendar.getInstance().timeInMillis
+            dialog.show()
+        }
+
         debtInputs.forEach {
             it.amount.addTextChangedListener(watcher)
             it.name.addTextChangedListener(watcher)
@@ -286,6 +329,10 @@ class Money : AppCompatActivity() {
 
         saveButton.setOnClickListener {
             saveEntries()
+        }
+
+        updateButton.setOnClickListener {
+            updateEntries()
         }
 
         // NAVIGATION
@@ -359,15 +406,41 @@ class Money : AppCompatActivity() {
 
         return true
     }
-
     private fun updateSaveButton() {
+
+        val hasAnyInput =
+            dateInput.text.isNotBlank() ||
+                    allowanceInput.text.isNotBlank() ||
+                    spentInput.text.isNotBlank() ||
+                    debtInputs.any {
+                        it.amount.text.isNotBlank() ||
+                                it.name.text.isNotBlank()
+                    } ||
+                    creditInputs.any {
+                        it.amount.text.isNotBlank() ||
+                                it.name.text.isNotBlank()
+                    }
 
         val valid = hasValidInput()
 
+        val date = dateInput.text.toString()
+
+        val dateExists = valid &&
+                MoneyData.getMoneyEntries(this).any {
+                    it.date == date
+                }
+
+        // SAVE / OVERWRITE
+
+        saveButton.visibility =
+            if (valid) View.VISIBLE else View.GONE
+
+        saveButton.text =
+            if (dateExists) "Overwrite" else "Save"
+
         saveButton.setBackgroundTintList(
             android.content.res.ColorStateList.valueOf(
-                if (valid) Color.rgb(211, 154, 0)
-                else Color.rgb(102, 102, 102)
+                Color.rgb(211, 154, 0)
             )
         )
 
@@ -377,10 +450,32 @@ class Money : AppCompatActivity() {
             else android.graphics.Typeface.NORMAL
         )
 
-        clearAllButton.visibility =
-            if (valid) View.VISIBLE else View.GONE
-    }
+        // UPDATE
 
+        updateButton.visibility =
+            if (dateExists) View.VISIBLE else View.GONE
+
+        updateButton.setBackgroundTintList(
+            android.content.res.ColorStateList.valueOf(
+                Color.rgb(211, 154, 0)
+            )
+        )
+
+        updateButton.setTypeface(
+            null,
+            android.graphics.Typeface.BOLD
+        )
+
+        // DEBT / CREDIT NAVIGATION
+
+        debtNavButton.visibility = if (hasAnyInput) View.GONE else View.VISIBLE
+        creditNavButton.visibility = if (hasAnyInput) View.GONE else View.VISIBLE
+
+        // CLEAR ALL
+
+        clearAllButton.visibility =
+            if (hasAnyInput) View.VISIBLE else View.GONE
+    }
     // CLEAR ALL INPUTS
 
     private fun clearAllInputs() {
@@ -468,6 +563,87 @@ class Money : AppCompatActivity() {
             debts,
             credits
         )
+
+        // REMOVE EXTRA DEBT / CREDIT ROWS
+
+        removeExtraEntries(debtInputs, enterBar, inputBar)
+        removeExtraEntries(creditInputs, enterBar, inputBar)
+
+        // CLEAR INPUTS
+
+        dateInput.text.clear()
+        allowanceInput.text.clear()
+        spentInput.text.clear()
+
+        debtInputs.forEach {
+            it.amount.text.clear()
+            it.name.text.clear()
+        }
+
+        creditInputs.forEach {
+            it.amount.text.clear()
+            it.name.text.clear()
+        }
+
+        updateSaveButton()
+    }
+
+    // ADD TO EXISTING DATE ENTRIES
+
+    private fun updateEntries() {
+
+        if (!hasValidInput()) return
+
+        val date = dateInput.text.toString()
+
+        val allowance = MoneyData.parseAmount(
+            allowanceInput.text.toString()
+        )
+
+        val spent = MoneyData.parseAmount(
+            spentInput.text.toString()
+        )
+
+        val debts = debtInputs
+            .filter {
+                it.amount.text.isNotBlank() &&
+                        it.name.text.isNotBlank()
+            }
+            .map {
+                PersonEntry(
+                    name = it.name.text.toString().trim(),
+                    amount = MoneyData.parseAmount(
+                        it.amount.text.toString()
+                    ),
+                    date = date
+                )
+            }
+
+        val credits = creditInputs
+            .filter {
+                it.amount.text.isNotBlank() &&
+                        it.name.text.isNotBlank()
+            }
+            .map {
+                PersonEntry(
+                    name = it.name.text.toString().trim(),
+                    amount = MoneyData.parseAmount(
+                        it.amount.text.toString()
+                    ),
+                    date = date
+                )
+            }
+
+        val updated = MoneyData.addToDateEntries(
+            this,
+            date,
+            allowance,
+            spent,
+            debts,
+            credits
+        )
+
+        if (!updated) return
 
         // REMOVE EXTRA DEBT / CREDIT ROWS
 

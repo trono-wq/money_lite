@@ -148,19 +148,26 @@ class Notes : AppCompatActivity() {
     }
 
     // NUMBER FORMATTING
+
+
+    // NUMBER FORMATTING
+
     private fun formatNumbers(input: String): String {
         val regex = Regex(
-            """(?<![A-Za-z0-9])\d+(?: \d+)*(?:\.\d+)?(?![A-Za-z0-9])"""
+            """(?<![A-Za-z0-9])\d+(?:[ \d]*\d)?(?:\.\d+)?(?![A-Za-z0-9])"""
         )
 
         return regex.replace(input) { match ->
+
             val number = match.value.replace(" ", "")
             val parts = number.split(".", limit = 2)
 
             val integer = parts[0]
-            val formattedInteger = integer.reversed()
+
+            val formattedInteger = integer
+                .reversed()
                 .chunked(3)
-                .joinToString(" ") { it.reversed() }
+                .joinToString(" ")
                 .reversed()
 
             if (parts.size > 1) {
@@ -174,6 +181,7 @@ class Notes : AppCompatActivity() {
             }
         }
     }
+
 
     // SAVE WHEN LEAVING
     override fun onPause() {

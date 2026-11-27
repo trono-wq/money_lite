@@ -9,6 +9,7 @@
 
     <string name="b_save">          Save</string>
     <string name="b_clear_all">     Clear All</string>
+    <string name="b_update">        Update</string>
 
     <string name="b_ab_history">    Full History</string>
     <string name="b_ab_week">       Week</string>

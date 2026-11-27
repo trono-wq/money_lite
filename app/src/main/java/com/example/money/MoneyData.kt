@@ -242,6 +242,9 @@ object MoneyData {
 
     // REPLACE ALL ENTRIES FOR ONE DATE
 
+
+    // REPLACE ALL ENTRIES FOR ONE DATE
+
     fun replaceDateEntries(
         context: Context,
         date: String,
@@ -253,6 +256,7 @@ object MoneyData {
         // MONEY
         val moneyEntries = getMoneyEntries(context)
         moneyEntries.removeAll { it.date == date }
+
         moneyEntries.add(
             MoneyEntry(
                 date = date,
@@ -277,6 +281,110 @@ object MoneyData {
 
         savePeople(context, CREDIT_KEY, creditEntries)
     }
+
+    // ADD TO EXISTING ENTRIES FOR ONE DATE
+
+    fun addToDateEntries(
+        context: Context,
+        date: String,
+        allowance: Double,
+        spent: Double,
+        debts: List<PersonEntry>,
+        credits: List<PersonEntry>
+    ): Boolean {
+
+        // MONEY
+        val moneyEntries = getMoneyEntries(context)
+        val moneyIndex = moneyEntries.indexOfFirst {
+            it.date == date
+        }
+
+        if (moneyIndex == -1) return false
+
+        val existingMoney = moneyEntries[moneyIndex]
+
+        moneyEntries[moneyIndex] = existingMoney.copy(
+            allowance = existingMoney.allowance + allowance,
+            spent = existingMoney.spent + spent
+        )
+
+        saveMoney(context, moneyEntries)
+
+        // DEBT
+        val debtEntries = getPeople(context, true)
+
+        for (person in debts) {
+
+            val matchingIndices = debtEntries.indices.filter {
+                debtEntries[it].date == date &&
+                        debtEntries[it].name.trim().equals(
+                            person.name.trim(),
+                            ignoreCase = true
+                        )
+            }
+
+            if (matchingIndices.isEmpty()) {
+                debtEntries.add(person)
+            } else {
+                val firstIndex = matchingIndices.first()
+
+                val combinedAmount =
+                    matchingIndices.sumOf {
+                        debtEntries[it].amount
+                    } + person.amount
+
+                debtEntries[firstIndex] =
+                    debtEntries[firstIndex].copy(
+                        amount = combinedAmount
+                    )
+
+                for (i in matchingIndices.drop(1).asReversed()) {
+                    debtEntries.removeAt(i)
+                }
+            }
+        }
+
+        savePeople(context, DEBT_KEY, debtEntries)
+
+        // CREDIT
+        val creditEntries = getPeople(context, false)
+
+        for (person in credits) {
+
+            val matchingIndices = creditEntries.indices.filter {
+                creditEntries[it].date == date &&
+                        creditEntries[it].name.trim().equals(
+                            person.name.trim(),
+                            ignoreCase = true
+                        )
+            }
+
+            if (matchingIndices.isEmpty()) {
+                creditEntries.add(person)
+            } else {
+                val firstIndex = matchingIndices.first()
+
+                val combinedAmount =
+                    matchingIndices.sumOf {
+                        creditEntries[it].amount
+                    } + person.amount
+
+                creditEntries[firstIndex] =
+                    creditEntries[firstIndex].copy(
+                        amount = combinedAmount
+                    )
+
+                for (i in matchingIndices.drop(1).asReversed()) {
+                    creditEntries.removeAt(i)
+                }
+            }
+        }
+
+        savePeople(context, CREDIT_KEY, creditEntries)
+
+        return true
+    }
+
 
     // TOTALS
 

@@ -128,8 +128,8 @@
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/b_ab_debt"
             android:text="@string/b_ab_debt"
-
-            android:layout_width="wrap_content"
+            android:layout_weight="1"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:backgroundTint="#666666"
 
@@ -141,8 +141,8 @@
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/b_ab_credit"
             android:text="@string/b_ab_credit"
-
-            android:layout_width="wrap_content"
+            android:layout_weight="1"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:backgroundTint="#666666"
 
@@ -155,8 +155,8 @@
 
             android:id="@+id/b_clear_all"
             android:text="@string/b_clear_all"
-
-            android:layout_width="wrap_content"
+            android:layout_weight="1"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:backgroundTint="#666666"
 
@@ -168,8 +168,20 @@
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/save"
             android:text="@string/b_save"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#666666"
 
-            android:layout_width="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/b_update"
+            android:text="@string/b_update"
+
+            android:layout_weight="1"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:backgroundTint="#666666"
 
