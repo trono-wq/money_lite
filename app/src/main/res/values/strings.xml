@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">        money</string>
+    <string name="app_name">        money lite</string>
 
     <string name="ab_money">        Money</string>
     <string name="ab_calculator">   Calculator</string>
@@ -47,9 +47,9 @@
     <string name="cr_s_name">       noneㅤㅤ</string>
     <string name="cr_s_date">       noneㅤㅤ</string>
 
-    <string name="cr_s_b_total">    C</string>
-    <string name="cr_s_b_name">     C</string>
-    <string name="cr_s_b_date">     C</string>
+    <string name="cr_s_b_total">    P</string>
+    <string name="cr_s_b_name">     P</string>
+    <string name="cr_s_b_date">     P</string>
 
     <string name="cr_b_edit">       Edit</string>
 
@@ -63,9 +63,9 @@
     <string name="d_s_name">        noneㅤㅤ</string>
     <string name="d_s_date">        noneㅤㅤ</string>
 
-    <string name="d_s_b_total">     C</string>
-    <string name="d_s_b_name">      C</string>
-    <string name="d_s_b_date">      C</string>
+    <string name="d_s_b_total">     P</string>
+    <string name="d_s_b_name">      P</string>
+    <string name="d_s_b_date">      P</string>
 
     <string name="d_b_edit">        Edit</string>
     <string name="d_b_name">        v</string>

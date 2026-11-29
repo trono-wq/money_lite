@@ -19,7 +19,7 @@
         <!-- MAIN CREDIT - Layout, Font -->
         <TextView
             android:id="@+id/b_ab_credit"
-            android:text="@string/b_ab_credit"
+            android:text="@string/b_ab_debt"
 
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

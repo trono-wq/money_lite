@@ -340,7 +340,7 @@
 
                 <EditText
                     android:text="@string/s_s_debt"
-                    android:id="@+id/s_s_debt"
+                    android:id="@+id/s_s_credit"
 
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -373,7 +373,7 @@
 
                 <EditText
                     android:text="@string/s_s_credit"
-                    android:id="@+id/s_s_credit"
+                    android:id="@+id/s_s_debt"
 
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

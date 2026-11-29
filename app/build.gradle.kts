@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.money"
+    namespace = "com.example.money_lite"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.money"
+        applicationId = "com.example.money_lite"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

@@ -1,6 +1,6 @@
 
 
-package com.example.money
+package com.example.money_lite
 
 import android.app.DatePickerDialog
 import android.content.Intent

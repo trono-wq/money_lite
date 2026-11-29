@@ -1,5 +1,5 @@
 
-package com.example.money
+package com.example.money_lite
 
 class Credit : PeopleActivity() {
 

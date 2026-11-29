@@ -1,5 +1,5 @@
 
-package com.example.money
+package com.example.money_lite
 
 import android.content.Intent
 import android.graphics.Color

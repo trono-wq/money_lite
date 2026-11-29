@@ -1,4 +1,4 @@
-package com.example.money
+package com.example.money_lite
 
 import android.content.Context
 import org.json.JSONArray

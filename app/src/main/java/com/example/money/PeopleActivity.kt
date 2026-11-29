@@ -1,6 +1,6 @@
 
 
-package com.example.money
+package com.example.money_lite
 
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -666,7 +666,7 @@ abstract class PeopleActivity : AppCompatActivity() {
     ): Button {
 
         return Button(this).apply {
-            text = "C"
+            text = "P"
             textSize = 10f
             setTextColor(white)
             setPadding(0, 0, 0, 0)

@@ -125,8 +125,11 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <!-- WM - Layout, Font -->
+
+
+        <!-- WEEK - Layout, Font -->
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/b_ab_debt"
+            android:id="@+id/b_ab_credit"
             android:text="@string/b_ab_debt"
             android:layout_weight="1"
             android:layout_width="0dp"
@@ -135,11 +138,10 @@
 
             android:textColor="#FFFFFF"
             android:textSize="15sp"
-            android:textAllCaps="false" />
+            android:textAllCaps="false"/>
 
-        <!-- WEEK - Layout, Font -->
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/b_ab_credit"
+            android:id="@+id/b_ab_debt"
             android:text="@string/b_ab_credit"
             android:layout_weight="1"
             android:layout_width="0dp"
@@ -148,7 +150,7 @@
 
             android:textColor="#FFFFFF"
             android:textSize="15sp"
-            android:textAllCaps="false"/>
+            android:textAllCaps="false" />
 
         <!-- DEBT - Layout, Font -->
         <androidx.appcompat.widget.AppCompatButton
@@ -269,40 +271,6 @@
                             android:textStyle="bold" />
 
                         <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="35dp"
-                                android:layout_weight="1"
-                                android:padding="5dp"
-                                android:text="@string/m_lb_debt"
-                                android:textColor="#FFFFFF"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
-
-                            <androidx.appcompat.widget.AppCompatButton
-                                android:id="@+id/m_b_debt"
-                                android:layout_width="25dp"
-                                android:layout_height="30dp"
-                                android:backgroundTint="#666666"
-                                android:padding="0dp"
-                                android:text="@string/m_b_debt"
-                                android:textColor="#FFFFFF" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="35dp"
-                            android:padding="5dp"
-                            android:text="@string/m_lb_debt_n"
-                            android:textColor="#666666"
-                            android:textSize="15sp" />
-
-                        <LinearLayout
                             android:id="@+id/p2"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -314,7 +282,7 @@
                                 android:layout_height="35dp"
                                 android:layout_weight="1"
                                 android:padding="5dp"
-                                android:text="@string/m_lb_credit"
+                                android:text="@string/m_lb_debt"
                                 android:textColor="#FFFFFF"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
@@ -335,6 +303,40 @@
                             android:layout_height="35dp"
                             android:padding="5dp"
                             android:text="@string/m_lb_credit_n"
+                            android:textColor="#666666"
+                            android:textSize="15sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="35dp"
+                                android:layout_weight="1"
+                                android:padding="5dp"
+                                android:text="@string/m_lb_credit"
+                                android:textColor="#FFFFFF"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <androidx.appcompat.widget.AppCompatButton
+                                android:id="@+id/m_b_debt"
+                                android:layout_width="25dp"
+                                android:layout_height="30dp"
+                                android:backgroundTint="#666666"
+                                android:padding="0dp"
+                                android:text="@string/m_b_debt"
+                                android:textColor="#FFFFFF" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="35dp"
+                            android:padding="5dp"
+                            android:text="@string/m_lb_debt_n"
                             android:textColor="#666666"
                             android:textSize="15sp" />
 
@@ -385,32 +387,6 @@
                             android:textSize="15sp" />
 
                         <EditText
-                            android:id="@+id/m_i_debt"
-                            android:layout_width="match_parent"
-                            android:layout_height="35dp"
-                            android:background="@null"
-                            android:hint="@string/m_i_debt"
-                            android:importantForAutofill="no"
-                            android:inputType="numberDecimal"
-                            android:padding="5dp"
-                            android:textColor="#FFFFFF"
-                            android:textColorHint="#666666"
-                            android:textSize="15sp" />
-
-                        <EditText
-                            android:id="@+id/m_i_debt_n"
-                            android:layout_width="match_parent"
-                            android:layout_height="35dp"
-                            android:background="@null"
-                            android:hint="@string/m_i_debt_n"
-                            android:importantForAutofill="no"
-                            android:inputType="text"
-                            android:padding="5dp"
-                            android:textColor="#666666"
-                            android:textColorHint="#666666"
-                            android:textSize="15sp" />
-
-                        <EditText
                             android:id="@+id/m_i_credit"
                             android:layout_width="match_parent"
                             android:layout_height="35dp"
@@ -429,6 +405,32 @@
                             android:layout_height="35dp"
                             android:background="@null"
                             android:hint="@string/m_i_credit_n"
+                            android:importantForAutofill="no"
+                            android:inputType="text"
+                            android:padding="5dp"
+                            android:textColor="#666666"
+                            android:textColorHint="#666666"
+                            android:textSize="15sp" />
+
+                        <EditText
+                            android:id="@+id/m_i_debt"
+                            android:layout_width="match_parent"
+                            android:layout_height="35dp"
+                            android:background="@null"
+                            android:hint="@string/m_i_debt"
+                            android:importantForAutofill="no"
+                            android:inputType="numberDecimal"
+                            android:padding="5dp"
+                            android:textColor="#FFFFFF"
+                            android:textColorHint="#666666"
+                            android:textSize="15sp" />
+
+                        <EditText
+                            android:id="@+id/m_i_debt_n"
+                            android:layout_width="match_parent"
+                            android:layout_height="35dp"
+                            android:background="@null"
+                            android:hint="@string/m_i_debt_n"
                             android:importantForAutofill="no"
                             android:inputType="text"
                             android:padding="5dp"
