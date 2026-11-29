@@ -4,6 +4,7 @@ package com.example.money_lite
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -112,8 +113,8 @@ class Status : AppCompatActivity() {
 
             clearLeftover = true
 
-            updateSaveButton()
             updateDisplayedTotals()
+            updateSaveButton()
         }
 
         spentClearButton.setOnClickListener {
@@ -122,8 +123,8 @@ class Status : AppCompatActivity() {
 
             clearSpent = true
 
-            updateSaveButton()
             updateDisplayedTotals()
+            updateSaveButton()
         }
 
         allowanceClearButton.setOnClickListener {
@@ -132,8 +133,8 @@ class Status : AppCompatActivity() {
 
             clearAllowance = true
 
-            updateSaveButton()
             updateDisplayedTotals()
+            updateSaveButton()
         }
 
         debtClearButton.setOnClickListener {
@@ -142,8 +143,8 @@ class Status : AppCompatActivity() {
 
             clearDebt = true
 
-            updateSaveButton()
             updateDisplayedTotals()
+            updateSaveButton()
         }
 
         creditClearButton.setOnClickListener {
@@ -152,8 +153,8 @@ class Status : AppCompatActivity() {
 
             clearCredit = true
 
-            updateSaveButton()
             updateDisplayedTotals()
+            updateSaveButton()
         }
 
         // EDIT / SAVE
@@ -166,8 +167,8 @@ class Status : AppCompatActivity() {
 
                 resetPendingChanges()
 
-                updateSaveButton()
                 updateDisplayedTotals()
+                updateSaveButton()
 
             } else if (canSave) {
 
@@ -209,8 +210,8 @@ class Status : AppCompatActivity() {
 
         // INITIAL STATE
 
-        updateSaveButton()
         updateDisplayedTotals()
+        updateSaveButton()
     }
 
     // READ-ONLY
@@ -272,20 +273,68 @@ class Status : AppCompatActivity() {
             )
         )
 
-        setClearButtonsVisible(true)
+        updateClearButtonsVisibility()
     }
+
+    // CLEAR BUTTON VISIBILITY
 
     private fun setClearButtonsVisible(visible: Boolean) {
 
         val visibility =
-            if (visible) android.view.View.VISIBLE
-            else android.view.View.GONE
+            if (visible) View.VISIBLE
+            else View.GONE
 
         leftoverClearButton.visibility = visibility
         spentClearButton.visibility = visibility
         allowanceClearButton.visibility = visibility
         debtClearButton.visibility = visibility
         creditClearButton.visibility = visibility
+    }
+
+    private fun updateClearButtonsVisibility() {
+
+        if (!editing) {
+            setClearButtonsVisible(false)
+            return
+        }
+
+        val leftover =
+            if (clearLeftover) 0.0
+            else (if (clearAllowance) 0.0
+            else MoneyData.getTotalAllowance(this)) -
+                    (if (clearSpent) 0.0
+                    else MoneyData.getTotalSpent(this))
+
+        val spent =
+            if (clearLeftover || clearSpent) 0.0
+            else MoneyData.getTotalSpent(this)
+
+        val allowance =
+            if (clearLeftover || clearAllowance) 0.0
+            else MoneyData.getTotalAllowance(this)
+
+        val debt =
+            if (clearDebt) 0.0
+            else MoneyData.getTotalDebt(this)
+
+        val credit =
+            if (clearCredit) 0.0
+            else MoneyData.getTotalCredit(this)
+
+        leftoverClearButton.visibility =
+            if (leftover != 0.0) View.VISIBLE else View.GONE
+
+        spentClearButton.visibility =
+            if (spent != 0.0) View.VISIBLE else View.GONE
+
+        allowanceClearButton.visibility =
+            if (allowance != 0.0) View.VISIBLE else View.GONE
+
+        debtClearButton.visibility =
+            if (debt != 0.0) View.VISIBLE else View.GONE
+
+        creditClearButton.visibility =
+            if (credit != 0.0) View.VISIBLE else View.GONE
     }
 
     // DISPLAY
@@ -323,6 +372,8 @@ class Status : AppCompatActivity() {
         allowanceView.setText(MoneyData.formatAmount(allowance))
         debtView.setText(MoneyData.formatAmount(debt))
         creditView.setText(MoneyData.formatAmount(credit))
+
+        updateClearButtonsVisibility()
     }
 
     // SAVE
@@ -331,45 +382,42 @@ class Status : AppCompatActivity() {
 
         if (!editing || !canSave) return
 
-        // LEFTOVER
+        // LEFTOVER / SPENT / ALLOWANCE
 
-        if (clearLeftover) {
+        if (clearLeftover || clearSpent || clearAllowance) {
+
+            val updatedEntries =
+                MoneyData.getMoneyEntries(this).map { entry ->
+
+                    when {
+                        clearLeftover -> {
+                            entry.copy(
+                                allowance = 0.0,
+                                spent = 0.0
+                            )
+                        }
+
+                        else -> {
+                            entry.copy(
+                                allowance =
+                                    if (clearAllowance) 0.0
+                                    else entry.allowance,
+
+                                spent =
+                                    if (clearSpent) 0.0
+                                    else entry.spent
+                            )
+                        }
+                    }
+                }.filterNot { entry ->
+                    entry.allowance == 0.0 &&
+                            entry.spent == 0.0
+                }
 
             MoneyData.replaceMoneyEntries(
                 this,
-                MoneyData.getMoneyEntries(this).map { entry ->
-                    entry.copy(
-                        allowance = 0.0,
-                        spent = 0.0
-                    )
-                }
+                updatedEntries
             )
-
-        } else {
-
-            // SPENT
-
-            if (clearSpent) {
-
-                MoneyData.replaceMoneyEntries(
-                    this,
-                    MoneyData.getMoneyEntries(this).map { entry ->
-                        entry.copy(spent = 0.0)
-                    }
-                )
-            }
-
-            // ALLOWANCE
-
-            if (clearAllowance) {
-
-                MoneyData.replaceMoneyEntries(
-                    this,
-                    MoneyData.getMoneyEntries(this).map { entry ->
-                        entry.copy(allowance = 0.0)
-                    }
-                )
-            }
         }
 
         // DEBT
@@ -398,8 +446,8 @@ class Status : AppCompatActivity() {
 
         resetPendingChanges()
 
-        updateSaveButton()
         updateDisplayedTotals()
+        updateSaveButton()
     }
 
     // CANCEL
@@ -410,8 +458,8 @@ class Status : AppCompatActivity() {
 
         resetPendingChanges()
 
-        updateSaveButton()
         updateDisplayedTotals()
+        updateSaveButton()
     }
 
     // REFRESH
@@ -422,6 +470,7 @@ class Status : AppCompatActivity() {
 
         if (!editing) {
             updateDisplayedTotals()
+            updateSaveButton()
         }
     }
 }
