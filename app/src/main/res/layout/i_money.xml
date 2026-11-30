@@ -270,6 +270,7 @@
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
+
                         <LinearLayout
                             android:id="@+id/p2"
                             android:layout_width="match_parent"
@@ -288,7 +289,7 @@
                                 android:textStyle="bold" />
 
                             <androidx.appcompat.widget.AppCompatButton
-                                android:id="@+id/m_b_credit"
+                                android:id="@+id/m_b_debt"
                                 android:layout_width="25dp"
                                 android:layout_height="30dp"
                                 android:backgroundTint="#666666"
@@ -323,7 +324,7 @@
                                 android:textStyle="bold" />
 
                             <androidx.appcompat.widget.AppCompatButton
-                                android:id="@+id/m_b_debt"
+                                android:id="@+id/m_b_credit"
                                 android:layout_width="25dp"
                                 android:layout_height="30dp"
                                 android:backgroundTint="#666666"
@@ -339,6 +340,8 @@
                             android:text="@string/m_lb_debt_n"
                             android:textColor="#666666"
                             android:textSize="15sp" />
+
+
 
                         <TextView
                             android:layout_width="match_parent"
@@ -385,6 +388,10 @@
                             android:textColor="#FFFFFF"
                             android:textColorHint="#666666"
                             android:textSize="15sp" />
+
+
+
+
 
                         <EditText
                             android:id="@+id/m_i_credit"
@@ -437,7 +444,6 @@
                             android:textColor="#666666"
                             android:textColorHint="#666666"
                             android:textSize="15sp" />
-
                         <EditText
                             android:id="@+id/m_i_spent"
                             android:layout_width="match_parent"

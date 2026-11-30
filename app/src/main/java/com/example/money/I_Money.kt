@@ -1,5 +1,4 @@
 
-
 package com.example.money_lite
 
 import android.app.DatePickerDialog
@@ -54,7 +53,6 @@ class Money : AppCompatActivity() {
     private lateinit var debtNavButton: TextView
     private lateinit var creditNavButton: TextView
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -94,8 +92,8 @@ class Money : AppCompatActivity() {
         updateButton = findViewById(R.id.b_update)
         clearAllButton = findViewById(R.id.b_clear_all)
 
-        debtButton = findViewById(R.id.m_b_debt)
-        creditButton = findViewById(R.id.m_b_credit)
+        debtButton = findViewById(R.id.m_b_credit)
+        creditButton = findViewById(R.id.m_b_debt)
         debtNavButton = findViewById(R.id.b_ab_debt)
         creditNavButton = findViewById(R.id.b_ab_credit)
 
@@ -110,11 +108,18 @@ class Money : AppCompatActivity() {
         enterBar = findViewById(R.id.enter_bar)
         inputBar = findViewById(R.id.input_bar)
 
-        debtLabelAnchor = enterBar.getChildAt(4)
-        debtInputAnchor = findViewById(R.id.m_i_credit)
+        // ORIGINAL LABEL ANCHORS
 
-        creditLabelAnchor = enterBar.getChildAt(6)
-        creditInputAnchor = findViewById(R.id.m_i_spent)
+        debtLabelAnchor = enterBar.getChildAt(5)
+        creditLabelAnchor = enterBar.getChildAt(3)
+
+        // ORIGINAL INPUT ANCHORS
+        // New inputs are inserted before these original amount inputs.
+
+        debtInputAnchor = findViewById(R.id.m_i_debt)
+        creditInputAnchor = findViewById(R.id.m_i_credit)
+
+        // ORIGINAL INPUTS
 
         val firstDebt = InputPair(
             findViewById(R.id.m_i_debt),
@@ -167,8 +172,6 @@ class Money : AppCompatActivity() {
                 calendar.get(Calendar.DAY_OF_MONTH)
             )
 
-            // PREVENT FUTURE DATES
-
             val today = Calendar.getInstance()
 
             today.set(Calendar.HOUR_OF_DAY, 23)
@@ -198,7 +201,7 @@ class Money : AppCompatActivity() {
 
         // DYNAMIC DEBT INPUT
 
-        findViewById<Button>(R.id.m_b_debt).setOnClickListener {
+        debtButton.setOnClickListener {
 
             val latest = debtInputs.last()
 
@@ -207,15 +210,21 @@ class Money : AppCompatActivity() {
                 latest.name.text.isBlank()
             ) return@setOnClickListener
 
+            val currentLabelAnchor =
+                debtInputs.lastOrNull()?.nameLabel ?: debtLabelAnchor
+
+            val currentInputAnchor =
+                debtInputs.lastOrNull()?.amount ?: debtInputAnchor
+
             val newEntry = addDynamicEntry(
                 enterBar,
                 inputBar,
-                debtLabelAnchor,
-                debtInputAnchor,
-                R.string.m_lb_debt,
+                currentLabelAnchor,
+                currentInputAnchor,
+                R.string.m_lb_credit,
                 R.string.m_lb_debt_n,
-                R.string.m_i_debt,
-                R.string.m_i_debt_n,
+                R.string.m_i_credit,
+                R.string.m_i_credit_n,
                 Color.rgb(102, 102, 102)
             )
 
@@ -231,7 +240,7 @@ class Money : AppCompatActivity() {
 
         // DYNAMIC CREDIT INPUT
 
-        findViewById<Button>(R.id.m_b_credit).setOnClickListener {
+        creditButton.setOnClickListener {
 
             val latest = creditInputs.last()
 
@@ -240,15 +249,21 @@ class Money : AppCompatActivity() {
                 latest.name.text.isBlank()
             ) return@setOnClickListener
 
+            val currentLabelAnchor =
+                creditInputs.lastOrNull()?.nameLabel ?: creditLabelAnchor
+
+            val currentInputAnchor =
+                creditInputs.lastOrNull()?.amount ?: creditInputAnchor
+
             val newEntry = addDynamicEntry(
                 enterBar,
                 inputBar,
-                creditLabelAnchor,
-                creditInputAnchor,
-                R.string.m_lb_credit,
+                currentLabelAnchor,
+                currentInputAnchor,
+                R.string.m_lb_debt,
                 R.string.m_lb_credit_n,
-                R.string.m_i_credit,
-                R.string.m_i_credit_n,
+                R.string.m_i_debt,
+                R.string.m_i_debt_n,
                 Color.rgb(102, 102, 102)
             )
 
@@ -406,6 +421,7 @@ class Money : AppCompatActivity() {
 
         return true
     }
+
     private fun updateSaveButton() {
 
         val hasAnyInput =
@@ -430,8 +446,6 @@ class Money : AppCompatActivity() {
                     it.date == date
                 }
 
-        // SAVE / OVERWRITE
-
         saveButton.visibility =
             if (valid) View.VISIBLE else View.GONE
 
@@ -450,8 +464,6 @@ class Money : AppCompatActivity() {
             else android.graphics.Typeface.NORMAL
         )
 
-        // UPDATE
-
         updateButton.visibility =
             if (dateExists) View.VISIBLE else View.GONE
 
@@ -466,16 +478,16 @@ class Money : AppCompatActivity() {
             android.graphics.Typeface.BOLD
         )
 
-        // DEBT / CREDIT NAVIGATION
+        debtNavButton.visibility =
+            if (hasAnyInput) View.GONE else View.VISIBLE
 
-        debtNavButton.visibility = if (hasAnyInput) View.GONE else View.VISIBLE
-        creditNavButton.visibility = if (hasAnyInput) View.GONE else View.VISIBLE
-
-        // CLEAR ALL
+        creditNavButton.visibility =
+            if (hasAnyInput) View.GONE else View.VISIBLE
 
         clearAllButton.visibility =
             if (hasAnyInput) View.VISIBLE else View.GONE
     }
+
     // CLEAR ALL INPUTS
 
     private fun clearAllInputs() {
@@ -553,8 +565,6 @@ class Money : AppCompatActivity() {
                 )
             }
 
-        // REPLACE EXISTING DATE ENTRIES
-
         MoneyData.replaceDateEntries(
             this,
             date,
@@ -564,12 +574,8 @@ class Money : AppCompatActivity() {
             credits
         )
 
-        // REMOVE EXTRA DEBT / CREDIT ROWS
-
         removeExtraEntries(debtInputs, enterBar, inputBar)
         removeExtraEntries(creditInputs, enterBar, inputBar)
-
-        // CLEAR INPUTS
 
         dateInput.text.clear()
         allowanceInput.text.clear()
@@ -645,12 +651,8 @@ class Money : AppCompatActivity() {
 
         if (!updated) return
 
-        // REMOVE EXTRA DEBT / CREDIT ROWS
-
         removeExtraEntries(debtInputs, enterBar, inputBar)
         removeExtraEntries(creditInputs, enterBar, inputBar)
-
-        // CLEAR INPUTS
 
         dateInput.text.clear()
         allowanceInput.text.clear()
@@ -742,15 +744,23 @@ class Money : AppCompatActivity() {
         entries: MutableList<InputPair>
     ) {
 
-        if (isCompactingEntries) return
+        if (isCompactingEntries || entries.isEmpty()) return
 
         isCompactingEntries = true
 
         try {
 
-            // COLLECT NON-EMPTY ENTRIES
+            val originalEntry = entries.first()
 
-            val remainingEntries = entries.mapNotNull { entry ->
+            // INPUTS ARE ORDERED NEWEST FIRST, ORIGINAL LAST.
+
+            val dynamicEntries = entries
+                .drop(1)
+                .asReversed()
+
+            val visualEntries = dynamicEntries + originalEntry
+
+            val remainingEntries = visualEntries.mapNotNull { entry ->
 
                 val amount = entry.amount.text.toString()
                 val name = entry.name.text.toString()
@@ -762,24 +772,34 @@ class Money : AppCompatActivity() {
                 }
             }
 
-            // MOVE VALUES UPWARD
+            val dynamicCount = minOf(
+                dynamicEntries.size,
+                remainingEntries.size
+            )
 
-            for (i in remainingEntries.indices) {
+            for (i in 0 until dynamicCount) {
 
-                val entry = entries[i]
+                val entry = dynamicEntries[i]
                 val values = remainingEntries[i]
 
                 entry.amount.setText(values.first)
                 entry.name.setText(values.second)
             }
 
-            // REMOVE UNUSED EXTRA ROWS
+            val originalValues =
+                remainingEntries.getOrNull(dynamicCount)
 
-            val requiredCount = maxOf(1, remainingEntries.size)
+            originalEntry.amount.setText(
+                originalValues?.first ?: ""
+            )
 
-            for (i in entries.lastIndex downTo requiredCount) {
+            originalEntry.name.setText(
+                originalValues?.second ?: ""
+            )
 
-                val entry = entries[i]
+            for (i in dynamicEntries.lastIndex downTo dynamicCount) {
+
+                val entry = dynamicEntries[i]
 
                 entry.amountLabel?.let {
                     enterBar.removeView(it)
@@ -792,7 +812,7 @@ class Money : AppCompatActivity() {
                 inputBar.removeView(entry.amount)
                 inputBar.removeView(entry.name)
 
-                entries.removeAt(i)
+                entries.remove(entry)
             }
 
         } finally {
@@ -819,24 +839,32 @@ class Money : AppCompatActivity() {
         val padding =
             (5 * resources.displayMetrics.density).toInt()
 
+        val entryHeight =
+            (35 * resources.displayMetrics.density).toInt()
+
+        // AMOUNT LABEL
+
         val amountLabel = TextView(this).apply {
 
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
+                entryHeight
             )
 
             text = getString(amountLabelRes)
             setTextColor(Color.WHITE)
             textSize = 15f
+            setTypeface(null, android.graphics.Typeface.BOLD)
             setPadding(padding, padding, padding, padding)
         }
+
+        // NAME LABEL
 
         val nameLabel = TextView(this).apply {
 
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
+                entryHeight
             )
 
             text = getString(nameLabelRes)
@@ -845,11 +873,13 @@ class Money : AppCompatActivity() {
             setPadding(padding, padding, padding, padding)
         }
 
+        // AMOUNT INPUT
+
         val amountInput = EditText(this).apply {
 
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
+                entryHeight
             )
 
             hint = getString(amountHintRes)
@@ -864,11 +894,13 @@ class Money : AppCompatActivity() {
                         InputType.TYPE_NUMBER_FLAG_DECIMAL
         }
 
+        // NAME INPUT
+
         val nameInput = EditText(this).apply {
 
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
+                entryHeight
             )
 
             hint = getString(nameHintRes)
@@ -883,29 +915,20 @@ class Money : AppCompatActivity() {
                         InputType.TYPE_TEXT_FLAG_CAP_WORDS
         }
 
-        // INSERT LABELS
+        // LABELS: INSERT AFTER THE ORIGINAL OR PREVIOUS LABEL PAIR.
 
-        labelContainer.addView(
-            amountLabel,
-            labelContainer.indexOfChild(labelAnchor)
-        )
+        val labelIndex = labelContainer.indexOfChild(labelAnchor) + 1
 
-        labelContainer.addView(
-            nameLabel,
-            labelContainer.indexOfChild(labelAnchor)
-        )
+        labelContainer.addView(amountLabel, labelIndex)
+        labelContainer.addView(nameLabel, labelIndex + 1)
 
-        // INSERT INPUTS
+        // INPUTS: INSERT BEFORE THE ORIGINAL OR PREVIOUS INPUT PAIR.
+        // This keeps the newest input pair at the top.
 
-        inputContainer.addView(
-            amountInput,
-            inputContainer.indexOfChild(inputAnchor)
-        )
+        val inputIndex = inputContainer.indexOfChild(inputAnchor)
 
-        inputContainer.addView(
-            nameInput,
-            inputContainer.indexOfChild(inputAnchor)
-        )
+        inputContainer.addView(amountInput, inputIndex)
+        inputContainer.addView(nameInput, inputIndex + 1)
 
         // SAVE BUTTON WATCHER
 

@@ -353,7 +353,7 @@
                     android:textColorHint="#666666"
                     android:textSize="15sp" />
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/s_b_debt"
+                    android:id="@+id/s_b_credit"
 
                     android:layout_width="25dp"
                     android:layout_height="30dp"
@@ -386,7 +386,7 @@
                     android:textColorHint="#666666"
                     android:textSize="15sp" />
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/s_b_credit"
+                    android:id="@+id/s_b_debt"
 
                     android:layout_width="25dp"
                     android:layout_height="30dp"
