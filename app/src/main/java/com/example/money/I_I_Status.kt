@@ -94,7 +94,7 @@ class Status : AppCompatActivity() {
         leftoverClearButton = findViewById(R.id.s_b_leftover)
         spentClearButton = findViewById(R.id.s_b_spent)
         allowanceClearButton = findViewById(R.id.s_b_allowance)
-        debtClearButton = findViewById(R.id.s_b_debt)
+        debtClearButton =   findViewById(R.id.s_b_debt)
         creditClearButton = findViewById(R.id.s_b_credit)
 
         // READ-ONLY VALUES

@@ -416,6 +416,9 @@ object MoneyData {
             Locale.US,
             "%,.2f",
             value
-        ).trimEnd('0').trimEnd('.')
+        )
+            .replace(",", " ")
+            .trimEnd('0')
+            .trimEnd('.')
     }
 }
