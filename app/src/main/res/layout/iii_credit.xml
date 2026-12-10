@@ -68,13 +68,24 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/cr_b_cancel"
+            android:backgroundTint="#666666"
+            android:text="@string/d_cr_cancel"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/cr_b_edit"
             android:backgroundTint="#666666"
             android:text="@string/cr_b_edit"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
 
     </LinearLayout>
     <ScrollView
@@ -105,7 +116,7 @@
                     android:id="@+id/enter_bar"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1.10"
+                    android:layout_weight="1.25"
 
                     android:orientation="vertical">
 
@@ -177,7 +188,7 @@
                     android:id="@+id/input_bar"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="0.9"
+                    android:layout_weight="0.75"
                     android:orientation="vertical">
 
                     <LinearLayout

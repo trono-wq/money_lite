@@ -28,10 +28,12 @@ abstract class PeopleActivity : AppCompatActivity() {
     protected abstract val isDebt: Boolean
     protected abstract val layoutRes: Int
     protected abstract val editButtonId: Int
+    protected abstract val cancelButtonId: Int
 
     private lateinit var enterBar: LinearLayout
     private lateinit var inputBar: LinearLayout
     private lateinit var editButton: Button
+    private lateinit var cancelButton: Button
 
     private var editing = false
 
@@ -91,6 +93,13 @@ abstract class PeopleActivity : AppCompatActivity() {
         enterBar = findViewById(R.id.enter_bar)
         inputBar = findViewById(R.id.input_bar)
         editButton = findViewById(editButtonId)
+        cancelButton = findViewById(cancelButtonId)
+
+        cancelButton.visibility = View.GONE
+
+        cancelButton.setOnClickListener {
+            cancelEditing()
+        }
 
         entries = MoneyData.getPeople(this, isDebt)
 
@@ -174,9 +183,11 @@ abstract class PeopleActivity : AppCompatActivity() {
     private fun currentAmount(entry: PersonEntry): Double {
         if (!editing) return entry.amount
 
-        return parseEditableAmount(
-            draftAmounts[entry.id] ?: ""
-        ) ?: entry.amount
+        return if (draftAmounts.containsKey(entry.id)) {
+            parseEditableAmount(draftAmounts[entry.id] ?: "") ?: 0.0
+        } else {
+            entry.amount
+        }
     }
 
     // SAVE BUTTON STATE
@@ -191,17 +202,19 @@ abstract class PeopleActivity : AppCompatActivity() {
             editButton.backgroundTintList =
                 ColorStateList.valueOf(gray)
 
+            cancelButton.visibility = View.GONE
+
             return
         }
+
+        cancelButton.visibility = View.GONE
 
         var valid = true
         var changed = false
 
         entries.forEach { entry ->
 
-            val amount = parseEditableAmount(
-                draftAmounts[entry.id] ?: ""
-            )
+            val amount = currentAmount(entry)
 
             if (
                 amount == null ||
@@ -223,6 +236,9 @@ abstract class PeopleActivity : AppCompatActivity() {
             ColorStateList.valueOf(
                 if (canSave) gold else gray
             )
+
+        cancelButton.visibility =
+            if (canSave) View.VISIBLE else View.GONE
     }
 
     // UPDATE DISPLAYED TOTALS
@@ -758,8 +774,7 @@ abstract class PeopleActivity : AppCompatActivity() {
 
                 val clean = original.replace(" ", "")
 
-                if (clean.startsWith("0")) {
-                    editText.removeTextChangedListener(this)
+                if (clean.startsWith("0") && clean != "0") {                    editText.removeTextChangedListener(this)
                     editText.setText(clean.dropWhile { it == '0' })
                     editText.setSelection(editText.text.length)
                     editText.addTextChangedListener(this)
@@ -844,7 +859,7 @@ abstract class PeopleActivity : AppCompatActivity() {
                 draftAmounts[entry.id] ?: ""
 
             val newAmount =
-                parseEditableAmount(amountText)
+                parseEditableAmount(amountText) ?: 0.0
 
             if (
                 newAmount == null ||
