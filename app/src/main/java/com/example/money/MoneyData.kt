@@ -261,7 +261,7 @@ object MoneyData {
             MoneyEntry(
                 date = date,
                 allowance = allowance,
-                spent = spent + debts.sumOf { it.amount }
+                spent = spent + credits.sumOf { it.amount }
             )
         )
 
@@ -305,7 +305,7 @@ object MoneyData {
 
         moneyEntries[moneyIndex] = existingMoney.copy(
             allowance = existingMoney.allowance + allowance,
-            spent = existingMoney.spent + spent + debts.sumOf { it.amount }
+            spent = existingMoney.spent + spent + credits.sumOf { it.amount }
         )
 
         saveMoney(context, moneyEntries)
